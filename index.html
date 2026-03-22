@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思いつきビジネスアイデア集 — 60+の発掘リスト</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-secondary: #78716c;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --accent-hover: #92400e;
+    --tag-ai: #dbeafe;
+    --tag-ai-text: #1e40af;
+    --tag-digital: #ede9fe;
+    --tag-digital-text: #5b21b6;
+    --tag-b2b: #d1fae5;
+    --tag-b2b-text: #065f46;
+    --tag-local: #fee2e2;
+    --tag-local-text: #991b1b;
+    --tag-overseas: #fef9c3;
+    --tag-overseas-text: #854d0e;
+    --tag-niche: #f3e8ff;
+    --tag-niche-text: #6b21a8;
+    --star: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ── Header ── */
+  header {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  header .subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.8;
+  }
+  header .meta {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  header .meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ── Filter ── */
+  .filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .filter-inner {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    font-size: 13px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filter-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  .filter-count {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ── Search ── */
+  .search-wrap {
+    padding: 16px 0 0;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+  }
+
+  /* ── Sort ── */
+  .sort-bar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .sort-bar label { cursor: pointer; }
+  .sort-bar input[type="radio"] { margin-right: 3px; accent-color: var(--accent); }
+
+  /* ── Section ── */
+  .category-section {
+    padding: 40px 0 0;
+  }
+  .category-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--text);
+  }
+  .category-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .category-header .count {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Card ── */
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .idea-card:hover {
+    border-color: #d6d3d1;
+  }
+  .idea-card.open {
+    border-color: var(--accent);
+  }
+
+  .card-header {
+    padding: 18px 20px;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 14px;
+    align-items: start;
+    user-select: none;
+  }
+  .card-number {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding-top: 2px;
+    text-align: right;
+  }
+  .card-title-wrap h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .card-brief {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .tag-ai { background: var(--tag-ai); color: var(--tag-ai-text); }
+  .tag-digital { background: var(--tag-digital); color: var(--tag-digital-text); }
+  .tag-b2b { background: var(--tag-b2b); color: var(--tag-b2b-text); }
+  .tag-local { background: var(--tag-local); color: var(--tag-local-text); }
+  .tag-overseas { background: var(--tag-overseas); color: var(--tag-overseas-text); }
+  .tag-niche { background: var(--tag-niche); color: var(--tag-niche-text); }
+  .revenue-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .chevron {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .idea-card.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ── Detail ── */
+  .card-detail {
+    display: none;
+    padding: 0 20px 20px 66px;
+  }
+  .idea-card.open .card-detail {
+    display: block;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 600px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .card-header { grid-template-columns: 28px 1fr auto; gap: 10px; }
+    .card-detail { padding-left: 48px; }
+  }
+
+  .detail-box {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .detail-box-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+  .detail-box-value {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .detail-box-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Revenue simulation */
+  .sim-box {
+    background: var(--accent-light);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .sim-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-hover);
+    margin-bottom: 10px;
+  }
+  .sim-formula {
+    font-size: 13px;
+    font-family: "SF Mono", "Fira Code", monospace;
+    color: var(--accent-hover);
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 6px;
+    line-height: 1.6;
+  }
+  .sim-result {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .sim-result { grid-template-columns: 1fr; }
+  }
+  .sim-scenario {
+    text-align: center;
+    padding: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 6px;
+  }
+  .sim-scenario-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+  .sim-scenario-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-hover);
+  }
+  .sim-scenario-unit {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Stars */
+  .stars { color: var(--star); letter-spacing: 1px; font-size: 13px; }
+
+  /* Roadmap */
+  .roadmap {
+    margin-top: 16px;
+  }
+  .roadmap-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .roadmap-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .roadmap-step {
+    display: grid;
+    grid-template-columns: 80px 16px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 8px 0;
+  }
+  .roadmap-step-period {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: right;
+    padding-top: 1px;
+  }
+  .roadmap-dot-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .roadmap-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .roadmap-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+  }
+  .roadmap-step:last-child .roadmap-line { display: none; }
+  .roadmap-step-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Description */
+  .detail-desc {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .detail-desc strong {
+    color: var(--accent-hover);
+  }
+
+  /* Footer */
+  footer {
+    padding: 60px 0 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 32px 0;
+  }
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-item {
+    text-align: center;
+    padding: 20px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* Expand all / Collapse all */
+  .toggle-all {
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .toggle-all:hover { color: var(--accent-hover); }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>思いつきビジネスアイデア集</h1>
+    <p class="subtitle">
+      英語・日本語・各国のトレンドから大規模リサーチを実施し、一般的に知られていない即金性の高いビジネスを発掘・整理したもの。<br>
+      「せどり」「ブログ」みたいな誰でも知ってるやつは除外。立ち上げまでのロードマップは粒度バラバラ、「こんな感じでやれば儲かるんじゃないか」というノリで書いてます。
+    </p>
+    <div class="meta">
+      <span>2026年3月時点</span>
+      <span>初期費用 0〜20万円</span>
+      <span>即金性重視</span>
+    </div>
+  </header>
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">アイデア数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statAvgRevenue">0</div>
+      <div class="stat-label">平均月収目安（万円）</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statZeroCost">0</div>
+      <div class="stat-label">初期費用0円で開始可</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statCategories">6</div>
+      <div class="stat-label">カテゴリ</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="ai">AI・テック</button>
+      <button class="filter-btn" data-filter="digital">デジタルプロダクト</button>
+      <button class="filter-btn" data-filter="b2b">B2B・アービトラージ</button>
+      <button class="filter-btn" data-filter="local">ローカルサービス</button>
+      <button class="filter-btn" data-filter="overseas">海外トレンド未上陸</button>
+      <button class="filter-btn" data-filter="niche">ニッチ特化</button>
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="キーワードで検索...">
+  </div>
+
+  <div class="sort-bar">
+    <span>並び替え:</span>
+    <label><input type="radio" name="sort" value="default" checked> デフォルト</label>
+    <label><input type="radio" name="sort" value="revenue-desc"> 月収高い順</label>
+    <label><input type="radio" name="sort" value="cost-asc"> 初期費用安い順</label>
+    <button class="toggle-all" id="toggleAll">すべて開く</button>
+  </div>
+
+  <div id="ideasContainer"></div>
+  <div class="no-results" id="noResults">該当するアイデアが見つかりません</div>
+</div>
+
+<footer>
+  <div class="container">
+    思いつきビジネスアイデア集 — 2026年3月時点の調査に基づく<br>
+    60個のうち1つだけ選んで、今週中に最初の1件を取りに行く。それだけでいい。
+  </div>
+</footer>
+
+<script>
+const IDEAS = [
+  // ── A. AI・テック系 ──
+  {
+    id: 1, cat: "ai", catLabel: "AI・テック",
+    title: "AI文章ヒューマナイズサービス",
+    brief: "AI生成文章を「人間が書いた風」にリライトする編集代行",
+    desc: "ChatGPTやClaudeで生成された文章を自然な文体に書き換える編集サービス。企業ブログ、LP、メルマガが対象。AI普及で需要が爆発しているが、「AI文章の編集」という職種自体がまだ認知されていない。ライティングスキルさえあれば即日開始可能。",
+    revenueMin: 30, revenueMax: 80, costMin: 0, costMax: 2,
+    speed: "即日〜1週間", score: 5,
+    formula: "月間売上 = 1記事あたり単価 × 月間受注数",
+    formulaVars: "単価: 5,000〜15,000円/記事",
+    sim: [
+      { label: "控えめ", value: "30", detail: "5,000円 × 60記事" },
+      { label: "標準", value: "52.5", detail: "7,500円 × 70記事" },
+      { label: "強気", value: "80", detail: "10,000円 × 80記事" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "ポートフォリオ用サンプル3本作成（AI生成→リライトのBefore/After）" },
+      { period: "Week 1", text: "ランサーズ・クラウドワークスに出品。X（Twitter）でAIライティングの比較投稿を開始" },
+      { period: "Week 2-4", text: "初回割引で5件受注、レビュー獲得。法人向けはコールドメールで10社にアプローチ" },
+      { period: "Month 2-3", text: "月額リテーナー契約2〜3社獲得。単価を段階的に引き上げ" }
+    ]
+  },
+  {
+    id: 2, cat: "ai", catLabel: "AI・テック",
+    title: "AIプロンプト設計代行",
+    brief: "企業のAIツール活用を支援するプロンプトエンジニアリング",
+    desc: "「AIを導入したが使いこなせない」という中小企業に対し、業務フローに合わせた最適なプロンプトを設計・納品する。海外ではPrompt Engineerの時給が$50〜$150に達しており、日本市場はまだブルーオーシャン。",
+    revenueMin: 10, revenueMax: 30, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 案件単価 × 月間受注数",
+    formulaVars: "単価: 3〜8万円/案件",
+    sim: [
+      { label: "控えめ", value: "10", detail: "3万円 × 3件" },
+      { label: "標準", value: "20", detail: "5万円 × 4件" },
+      { label: "強気", value: "30", detail: "6万円 × 5件" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "業界別プロンプト事例集を作成し、無料公開でリード獲得" },
+      { period: "Week 1-2", text: "Xで毎日プロンプトTipsを投稿。無料診断を5社に提供して実績作り" },
+      { period: "Month 1-2", text: "有料化し月3〜5件の受注サイクルを確立" }
+    ]
+  },
+  {
+    id: 3, cat: "ai", catLabel: "AI・テック",
+    title: "中小企業向けAI導入監査",
+    brief: "AIツール活用状況を診断し、最適化レポートを納品",
+    desc: "10問の簡易診断→AI活用度レポート自動生成→有料コンサルへの導線。「何から始めればいいかわからない」という企業のペインをそのまま商品化する。無料診断をフックにして有料コンサルに転換するモデル。",
+    revenueMin: 25, revenueMax: 50, costMin: 0, costMax: 5,
+    speed: "1〜2週間", score: 5,
+    formula: "月間売上 = 1社あたりコンサル料 × 月間契約数",
+    formulaVars: "コンサル料: 5〜15万円/社",
+    sim: [
+      { label: "控えめ", value: "25", detail: "5万円 × 5社" },
+      { label: "標準", value: "36", detail: "9万円 × 4社" },
+      { label: "強気", value: "50", detail: "10万円 × 5社" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "Googleフォームで無料AI活用度診断を作成。結果を自動でPDFレポート化するテンプレ準備" },
+      { period: "Week 2-3", text: "地元商工会議所・経営者交流会で無料診断を案内。SNSでも拡散" },
+      { period: "Month 1-2", text: "無料診断→有料コンサルの転換率20%を目指す。月3〜5社で安定" }
+    ]
+  },
+  {
+    id: 4, cat: "ai", catLabel: "AI・テック",
+    title: "業務自動化代行（Make/Zapier専門）",
+    brief: "中小企業のルーティン業務をノーコードで自動化",
+    desc: "請求書発行、メール通知、データ転記など繰り返し業務をMake.comやZapierで自動化し、月額保守で継続収入を得るモデル。ツール自体の知名度はあるが「代行してくれる人」は圧倒的に不足。初期構築費+月額保守の二重収益構造。",
+    revenueMin: 20, revenueMax: 50, costMin: 0, costMax: 5,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = (初期構築費 × 新規) + (保守月額 × 既存クライアント数)",
+    formulaVars: "初期構築: 5〜15万円, 保守: 1〜3万円/月",
+    sim: [
+      { label: "控えめ", value: "20", detail: "構築10万×1 + 保守2万×5社" },
+      { label: "標準", value: "35", detail: "構築10万×2 + 保守2.5万×6社" },
+      { label: "強気", value: "50", detail: "構築15万×2 + 保守2万×10社" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "Make/Zapierの主要テンプレ10個を構築して事例化。ブログ/noteで公開" },
+      { period: "Week 2-4", text: "「業務効率化 無料相談」を謳いクラウドワークスとSNSで集客" },
+      { period: "Month 2-3", text: "保守クライアント5社以上で月額ストックが安定化" }
+    ]
+  },
+  {
+    id: 5, cat: "ai", catLabel: "AI・テック",
+    title: "AIチャットボット構築代行",
+    brief: "企業FAQを学習させたカスタムチャットボットをノーコードで構築",
+    desc: "Chatbase、CustomGPT等を使い企業のFAQやマニュアルを学習させるだけ。技術的にはシンプルだが中小企業には「何をどうすればいいかわからない」壁がある。月額リテーナーが海外相場で$200〜$800。",
+    revenueMin: 5, revenueMax: 20, costMin: 0, costMax: 2,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = (構築費 × 新規数) + (月額保守 × 既存数)",
+    formulaVars: "構築: 3〜8万円, 保守: 1〜3万円/月",
+    sim: [
+      { label: "控えめ", value: "7", detail: "構築3万×1 + 保守2万×2社" },
+      { label: "標準", value: "14", detail: "構築5万×1 + 保守1.5万×6社" },
+      { label: "強気", value: "20", detail: "構築5万×2 + 保守2万×5社" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "デモ用チャットボットを1つ構築。飲食店や美容院のFAQを想定" },
+      { period: "Week 1-2", text: "地元の店舗に「無料でお試し構築します」と営業" },
+      { period: "Month 1-2", text: "成功事例をもとに有料化。月額保守モデルで積み上げ" }
+    ]
+  },
+  {
+    id: 6, cat: "ai", catLabel: "AI・テック",
+    title: "AI品質監査サービス",
+    brief: "企業が導入したAIのハルシネーション・偏りをチェックし品質保証レポートを作成",
+    desc: "金融・医療・法務でAI出力の品質保証ニーズが急速に拡大中。外部の第三者としてAI出力を体系的にテストし、ハルシネーション率・偏り・セキュリティリスクをドキュメント化。高単価だがサービスとして提供している事業者がほぼいない。",
+    revenueMin: 30, revenueMax: 100, costMin: 0, costMax: 5,
+    speed: "2〜4週間", score: 4,
+    formula: "月間売上 = 監査案件単価 × 月間受注数",
+    formulaVars: "単価: 10〜100万円/件（規模による）",
+    sim: [
+      { label: "控えめ", value: "30", detail: "15万円 × 2件" },
+      { label: "標準", value: "60", detail: "30万円 × 2件" },
+      { label: "強気", value: "100", detail: "50万円 × 2件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "監査テンプレート・チェックリスト作成。公開レポートで知見を発信" },
+      { period: "Week 3-4", text: "AI導入済み企業にコールドメールで無料簡易監査を提案" },
+      { period: "Month 2-3", text: "実績をもとに定期監査の月額プランを提案" }
+    ]
+  },
+  {
+    id: 7, cat: "ai", catLabel: "AI・テック",
+    title: "カスタムGPTs / Claude Projects構築代行",
+    brief: "業界特化のカスタムAIを構築して納品",
+    desc: "法律事務所向け判例検索AI、不動産業者向け物件説明文生成AI、税理士事務所向け顧問先対応AIなど。技術的ハードルが高く見えるが実際はデータ整理とプロンプト設計が主な作業。",
+    revenueMin: 50, revenueMax: 200, costMin: 0, costMax: 5,
+    speed: "2〜4週間", score: 4,
+    formula: "月間売上 = 案件単価 × 月間受注数 + 保守月額",
+    formulaVars: "案件: 30〜100万円, 保守: 3〜10万円/月",
+    sim: [
+      { label: "控えめ", value: "50", detail: "30万×1件 + 保守5万×4社" },
+      { label: "標準", value: "100", detail: "50万×1件 + 保守5万×10社" },
+      { label: "強気", value: "200", detail: "80万×1件 + 保守10万×12社" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "特定業界1つに絞りデモ版を構築。無料で1社に導入して事例化" },
+      { period: "Month 1", text: "事例をもとにその業界のコミュニティで営業" },
+      { period: "Month 2-3", text: "受注サイクル確立。保守の積み上げで安定収入化" }
+    ]
+  },
+  {
+    id: 8, cat: "ai", catLabel: "AI・テック",
+    title: "AIトレーニングデータ生成・アノテーション",
+    brief: "AI企業向けに高品質な日本語データを生成",
+    desc: "Scale.ai、Remotasks等のプラットフォームに登録し日本語のトレーニングデータを生成・アノテーション。日本語データは供給不足で単価が高い。プラットフォームに登録するだけで始められる。",
+    revenueMin: 10, revenueMax: 30, costMin: 0, costMax: 0,
+    speed: "1週間以内", score: 3,
+    formula: "月間売上 = 時間単価 × 稼働時間",
+    formulaVars: "時給: 1,500〜4,000円（日本語は高単価）",
+    sim: [
+      { label: "控えめ", value: "10", detail: "時給2,000円 × 50h" },
+      { label: "標準", value: "20", detail: "時給2,500円 × 80h" },
+      { label: "強気", value: "30", detail: "時給3,000円 × 100h" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "Scale.ai、Remotasks、Appen等に一括登録" },
+      { period: "Week 1", text: "スキルテストを通過し案件受注開始" },
+      { period: "Month 1-2", text: "高品質な作業実績を積み、高単価案件にアクセス" }
+    ]
+  },
+  {
+    id: 9, cat: "ai", catLabel: "AI・テック",
+    title: "AI搭載レビュー返信代行",
+    brief: "Googleレビュー・食べログ等の口コミにAI自動返信",
+    desc: "飲食店や美容院は口コミ返信に手が回らないが放置すると評価が下がる。AIで返信ドラフトを自動生成し人間が最終チェックする半自動モデル。低単価×多店舗で積み上げる。",
+    revenueMin: 10, revenueMax: 25, costMin: 0, costMax: 1,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 月額料金 × 契約店舗数",
+    formulaVars: "月額: 3,000〜5,000円/店舗",
+    sim: [
+      { label: "控えめ", value: "10.5", detail: "3,500円 × 30店舗" },
+      { label: "標準", value: "17.5", detail: "3,500円 × 50店舗" },
+      { label: "強気", value: "25", detail: "5,000円 × 50店舗" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "返信テンプレートとAIプロンプトを設計" },
+      { period: "Week 1-2", text: "地元の飲食店10店舗に「1ヶ月無料お試し」で営業" },
+      { period: "Month 2-3", text: "有料転換率50%を目指し、口コミで拡大" }
+    ]
+  },
+  {
+    id: 10, cat: "ai", catLabel: "AI・テック",
+    title: "AIナレーション・音声制作",
+    brief: "AI音声合成+人間チェックのハイブリッドナレーション",
+    desc: "ElevenLabs等のAI音声合成で企業VP、オーディオブック、案内音声を制作。プロのナレーターは高額、AI単体では品質不足。そのハイブリッドの空白を埋める。",
+    revenueMin: 10, revenueMax: 30, costMin: 0, costMax: 2,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 1案件あたり単価 × 月間受注数",
+    formulaVars: "単価: 1〜5万円/案件",
+    sim: [
+      { label: "控えめ", value: "10", detail: "2万円 × 5件" },
+      { label: "標準", value: "20", detail: "2.5万円 × 8件" },
+      { label: "強気", value: "30", detail: "3万円 × 10件" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "ElevenLabsでサンプル音声を複数パターン作成" },
+      { period: "Week 1-2", text: "ココナラ・ランサーズに出品。YouTuberにもDMで営業" },
+      { period: "Month 1-2", text: "定期クライアントを獲得し月額契約化" }
+    ]
+  },
+  {
+    id: 11, cat: "ai", catLabel: "AI・テック",
+    title: "ローカルビジネス向けマイクロSaaS",
+    brief: "美容室・整体院等に特化した超シンプル管理ソフト",
+    desc: "大手SaaSは汎用的すぎて個人店舗には合わない。特定業種に完全特化した予約/在庫/請求管理ソフトを月額5,000円で提供。開発は必要だがリカーリング収益が魅力。",
+    revenueMin: 50, revenueMax: 200, costMin: 5, costMax: 20,
+    speed: "1〜3ヶ月", score: 4,
+    formula: "月間売上 = 月額料金 × アクティブ契約数",
+    formulaVars: "月額: 3,000〜8,000円/店舗",
+    sim: [
+      { label: "控えめ", value: "50", detail: "5,000円 × 100店舗" },
+      { label: "標準", value: "100", detail: "5,000円 × 200店舗" },
+      { label: "強気", value: "200", detail: "5,000円 × 400店舗" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "対象業種を1つ決め、10店舗にヒアリング。MVP設計" },
+      { period: "Month 2-3", text: "MVP構築。3店舗に無料導入して改善サイクル" },
+      { period: "Month 4-6", text: "有料化し口コミで拡大。100店舗が最初のマイルストーン" }
+    ]
+  },
+  {
+    id: 12, cat: "ai", catLabel: "AI・テック",
+    title: "AIツール研修講師",
+    brief: "中小企業向けにChatGPT・画像生成AI等の使い方を研修",
+    desc: "新カテゴリで講師が圧倒的に不足。ChatGPT、画像生成AI、自動化ツールの使い方を半日ワークショップ形式で教える。コンテンツを一度作れば使い回せるスケーラブルなモデル。",
+    revenueMin: 15, revenueMax: 80, costMin: 0, costMax: 2,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 1回あたり研修費 × 月間開催数",
+    formulaVars: "研修費: 3〜8万円/回",
+    sim: [
+      { label: "控えめ", value: "15", detail: "3万円 × 5回" },
+      { label: "標準", value: "40", detail: "5万円 × 8回" },
+      { label: "強気", value: "80", detail: "8万円 × 10回" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "研修コンテンツ（スライド+ハンズオン資料）を作成" },
+      { period: "Week 2-3", text: "商工会議所やコワーキングで無料体験セミナーを開催" },
+      { period: "Month 1-2", text: "口コミ+法人営業で有料研修を月5回以上確保" }
+    ]
+  },
+  {
+    id: 13, cat: "ai", catLabel: "AI・テック",
+    title: "プライバシーコンプライアンス代行",
+    brief: "ECサイトやアプリの個人情報保護法/GDPR対応を代行",
+    desc: "改正法施行で需要増だが中小企業は対応できていない。プライバシーポリシー作成、Cookie同意バナー設置、データマッピングをテンプレート化すれば量産可能。",
+    revenueMin: 20, revenueMax: 50, costMin: 0, costMax: 3,
+    speed: "2〜3週間", score: 3,
+    formula: "月間売上 = 1社あたり報酬 × 月間対応数",
+    formulaVars: "報酬: 5〜15万円/社",
+    sim: [
+      { label: "控えめ", value: "20", detail: "5万円 × 4社" },
+      { label: "標準", value: "35", detail: "7万円 × 5社" },
+      { label: "強気", value: "50", detail: "10万円 × 5社" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "対応テンプレート一式を作成。チェックリスト化" },
+      { period: "Week 2-3", text: "EC事業者コミュニティで「無料簡易チェック」を提供しリード獲得" },
+      { period: "Month 1-2", text: "有料対応を月4〜5社ペースで安定化" }
+    ]
+  },
+  {
+    id: 14, cat: "ai", catLabel: "AI・テック",
+    title: "バーティカルAIエージェント受託開発",
+    brief: "業種特化のAIエージェントを構築して納品",
+    desc: "不動産の追客AIエージェント、税理士事務所の顧問先対応AIなど。Claude Code等を使い業種に特化したAIエージェントを構築・納品。最前線の技術を活かした高単価ビジネス。",
+    revenueMin: 50, revenueMax: 200, costMin: 0, costMax: 5,
+    speed: "2〜4週間", score: 4,
+    formula: "月間売上 = 案件単価 × 月間受注数 + 月額保守",
+    formulaVars: "案件: 30〜100万円, 保守: 5〜10万円/月",
+    sim: [
+      { label: "控えめ", value: "50", detail: "30万×1件 + 保守5万×4社" },
+      { label: "標準", value: "100", detail: "50万×1件 + 保守5万×10社" },
+      { label: "強気", value: "200", detail: "80万×1件 + 保守10万×12社" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "1業種に絞りプロトタイプ構築。デモ動画を作成" },
+      { period: "Month 1", text: "業界コミュニティで事例共有し引き合いを獲得" },
+      { period: "Month 2-3", text: "受注+保守の二重収益で月商安定化" }
+    ]
+  },
+  {
+    id: 15, cat: "ai", catLabel: "AI・テック",
+    title: "AI搭載パーソナルファイナンスアドバイザー",
+    brief: "ChatGPT APIベースの家計相談・資産管理サポート",
+    desc: "LLM APIを使い家計の診断・改善提案を自動化。FPの知識をプロンプトに凝縮し、月額制のパーソナルアドバイスサービスとして提供。正式な金融アドバイスではなく情報提供の範囲で運用。",
+    revenueMin: 30, revenueMax: 100, costMin: 2, costMax: 10,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 月額料金 × 会員数",
+    formulaVars: "月額: 2,000〜5,000円/人",
+    sim: [
+      { label: "控えめ", value: "30", detail: "3,000円 × 100人" },
+      { label: "標準", value: "50", detail: "3,000円 × 167人" },
+      { label: "強気", value: "100", detail: "5,000円 × 200人" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "プロトタイプ構築。家計診断のプロンプト設計とUI開発" },
+      { period: "Month 2", text: "β版を50人に無料提供しフィードバック収集" },
+      { period: "Month 3-4", text: "有料化。SNSマーケティングで会員100人突破を目指す" }
+    ]
+  },
+
+  // ── B. デジタルプロダクト・コンテンツ系 ──
+  {
+    id: 16, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "UGCコンテンツ制作代行",
+    brief: "ブランド向けにユーザー生成風の動画をスマホで制作",
+    desc: "商品レビュー、開封動画、使用感レポートなどをスマホ1台で撮影・編集。インフルエンサーマーケティングの裏側で「UGC専門クリエイター」という職種が急成長中だが日本での認知はまだ低い。",
+    revenueMin: 15, revenueMax: 40, costMin: 0, costMax: 3,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 1本あたり単価 × 月間制作本数",
+    formulaVars: "単価: 1〜5万円/本",
+    sim: [
+      { label: "控えめ", value: "15", detail: "1.5万円 × 10本" },
+      { label: "標準", value: "25", detail: "2.5万円 × 10本" },
+      { label: "強気", value: "40", detail: "4万円 × 10本" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "身近な商品で3本のサンプルUGC動画を制作" },
+      { period: "Week 1-2", text: "UGCクリエイターマッチングサイトに登録。D2Cブランドに直営業" },
+      { period: "Month 1-2", text: "月10本ペースを確立。リピート案件でパッケージ化" }
+    ]
+  },
+  {
+    id: 17, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "プロンプトパック販売",
+    brief: "業種別・用途別の最適化プロンプト集をデジタル販売",
+    desc: "ChatGPT/Claude向けの「不動産営業用プロンプト50選」「EC商品説明プロンプト集」等をGumroad/BASEで販売。一度作れば在庫不要のデジタルプロダクト。1セット700〜1,500円で月50〜300件売れるモデル。",
+    revenueMin: 10, revenueMax: 30, costMin: 0, costMax: 3,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 平均単価 × 月間販売数 × 商品数",
+    formulaVars: "単価: 700〜1,500円/パック",
+    sim: [
+      { label: "控えめ", value: "10.5", detail: "1,000円 × 3商品 × 35件" },
+      { label: "標準", value: "18", detail: "1,200円 × 5商品 × 30件" },
+      { label: "強気", value: "30", detail: "1,500円 × 5商品 × 40件" }
+    ],
+    roadmap: [
+      { period: "Day 1-5", text: "最もニーズのある業種1つに絞りプロンプトパック50個作成" },
+      { period: "Week 1-2", text: "GumroadまたはBASEに出品。Xで一部を無料公開しリード獲得" },
+      { period: "Month 1-3", text: "商品ラインナップを5〜10に拡大。パッシブ収入化" }
+    ]
+  },
+  {
+    id: 18, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "Notionテンプレート販売（日本語特化）",
+    brief: "高品質な日本語Notionテンプレートの企画・販売",
+    desc: "日本語の高品質テンプレートが圧倒的に不足。副業管理、確定申告準備、採用管理、プロジェクト管理等のニッチが狙い目。一度作れば繰り返し売れるパッシブ収入。",
+    revenueMin: 10, revenueMax: 40, costMin: 0, costMax: 2,
+    speed: "2〜3週間", score: 4,
+    formula: "月間売上 = 平均単価 × 月間販売数",
+    formulaVars: "単価: 500〜3,000円/テンプレート",
+    sim: [
+      { label: "控えめ", value: "10", detail: "1,000円 × 100件" },
+      { label: "標準", value: "22.5", detail: "1,500円 × 150件" },
+      { label: "強気", value: "40", detail: "2,000円 × 200件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "人気のニッチを調査し3つのテンプレートを作成" },
+      { period: "Week 2-3", text: "Gumroad + Notion公式マーケットプレイスに出品。SNSで紹介" },
+      { period: "Month 1-3", text: "ラインナップを10個以上に拡大。SEOとSNSでオーガニック集客" }
+    ]
+  },
+  {
+    id: 19, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "コンテンツクリッピング（動画切り抜き代行）",
+    brief: "長尺動画からショート動画をAIで切り出す代行",
+    desc: "YouTuber/配信者の長尺動画からバイラル候補のシーンを切り出しショート動画に編集。OpusClipで8割自動化し人間は最終チェックだけ。クリエイター1人あたりの作業時間は極小。",
+    revenueMin: 15, revenueMax: 45, costMin: 0, costMax: 1,
+    speed: "即日〜1週間", score: 5,
+    formula: "月間売上 = 月間パッケージ料金 × クライアント数",
+    formulaVars: "パッケージ: 5〜15万円/月（30本）",
+    sim: [
+      { label: "控えめ", value: "15", detail: "5万円 × 3クライアント" },
+      { label: "標準", value: "30", detail: "10万円 × 3クライアント" },
+      { label: "強気", value: "45", detail: "15万円 × 3クライアント" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "OpusClip等のツールでサンプル切り抜きを5本制作" },
+      { period: "Week 1", text: "中堅YouTuber（登録者1〜10万人）にDMで無料サンプル提案" },
+      { period: "Week 2-4", text: "3クライアント以上を確保し月額パッケージで安定化" }
+    ]
+  },
+  {
+    id: 20, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "デジタルプロダクト量産ビジネス",
+    brief: "PDFチェックリスト・テンプレートを大量作成しGumroad等で販売",
+    desc: "PDFチェックリスト、ワークシート、ミニガイドをCanva Proで大量作成しGumroad/BASE/Etsyで販売。1つの収益は小さいが50商品以上に積み上げるモデル。究極のロングテール戦略。",
+    revenueMin: 5, revenueMax: 100, costMin: 0, costMax: 2,
+    speed: "2〜3週間", score: 4,
+    formula: "月間売上 = 平均単価 × 商品数 × 商品あたり月間販売数",
+    formulaVars: "単価: 300〜1,000円, 月販: 3〜10件/商品",
+    sim: [
+      { label: "控えめ", value: "5", detail: "500円 × 10商品 × 10件" },
+      { label: "標準", value: "30", detail: "600円 × 30商品 × 17件" },
+      { label: "強気", value: "100", detail: "800円 × 50商品 × 25件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "Canva ProでPDFテンプレート10個を作成" },
+      { period: "Week 2-3", text: "Gumroad + Etsy + BASEに出品。Pinterest/Xで集客" },
+      { period: "Month 1-3", text: "月10個ペースで追加し50商品以上を目指す" }
+    ]
+  },
+  {
+    id: 21, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "有料ニッチニュースレター",
+    brief: "特定業界に特化した週刊有料ニュースレター",
+    desc: "「建設×AI」「飲食×DX」「個人開発者向けマーケティング」等、超ニッチな業界ニュースを週刊で配信。Substackモデルが日本で未成熟なため先行者利益あり。",
+    revenueMin: 5, revenueMax: 50, costMin: 0, costMax: 1,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = 月額購読料 × 有料購読者数",
+    formulaVars: "月額: 500〜1,500円/人",
+    sim: [
+      { label: "控えめ", value: "5", detail: "500円 × 100人" },
+      { label: "標準", value: "15", detail: "1,000円 × 150人" },
+      { label: "強気", value: "50", detail: "1,000円 × 500人" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "テーマを決定し、無料版ニュースレターをSubstackで開始" },
+      { period: "Month 1-2", text: "週1回配信を継続。無料購読者300人を目指す" },
+      { period: "Month 3-4", text: "有料プラン開始。転換率10〜20%で有料100人が目標" }
+    ]
+  },
+  {
+    id: 22, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "Canva/Figmaデザインテンプレートライブラリ",
+    brief: "再利用可能なデザインテンプレートを販売",
+    desc: "SNS投稿、プレゼン、名刺、チラシ等のデザインテンプレートを業種別にパッケージ化して販売。Canvaユーザー数の爆発的増加に乗る。",
+    revenueMin: 15, revenueMax: 60, costMin: 0, costMax: 2,
+    speed: "2〜3週間", score: 3,
+    formula: "月間売上 = パック平均単価 × 月間販売数",
+    formulaVars: "単価: 1,000〜3,000円/パック",
+    sim: [
+      { label: "控えめ", value: "15", detail: "1,500円 × 100件" },
+      { label: "標準", value: "30", detail: "2,000円 × 150件" },
+      { label: "強気", value: "60", detail: "2,000円 × 300件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "人気業種（飲食、美容、EC）向けテンプレート各10枚作成" },
+      { period: "Week 3-4", text: "Gumroad/Etsy/Creative Marketに出品" },
+      { period: "Month 2-3", text: "ラインナップ拡大。アフィリエイト＋SEOでオーガニック集客" }
+    ]
+  },
+  {
+    id: 23, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "業種特化スプレッドシートテンプレート販売",
+    brief: "飲食原価計算、確定申告管理等の超ニッチなテンプレ",
+    desc: "「飲食店用原価計算シート」「フリーランス用確定申告管理シート」「不動産投資CF分析シート」等、超ニッチに絞った高品質スプレッドシートテンプレート。",
+    revenueMin: 5, revenueMax: 20, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 平均単価 × 月間販売数",
+    formulaVars: "単価: 500〜2,000円",
+    sim: [
+      { label: "控えめ", value: "5", detail: "1,000円 × 50件" },
+      { label: "標準", value: "10", detail: "1,000円 × 100件" },
+      { label: "強気", value: "20", detail: "1,000円 × 200件" }
+    ],
+    roadmap: [
+      { period: "Day 1-5", text: "最も需要の高いテーマで3つのテンプレートを作成" },
+      { period: "Week 1-2", text: "Gumroad/BASEに出品。noteで使い方解説記事を公開" },
+      { period: "Month 1-3", text: "ラインナップ10個以上に拡大" }
+    ]
+  },
+  {
+    id: 24, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "ポッドキャスト編集＋ショーノート自動生成",
+    brief: "AI文字起こし→要約→ショーノート作成を一括代行",
+    desc: "ポッドキャスト市場の拡大で編集需要が急増。AIで文字起こし→要約→ショーノートを自動生成し人間が最終チェック。作業時間が従来の1/5に。",
+    revenueMin: 10, revenueMax: 30, costMin: 0, costMax: 1,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 1エピソードあたり単価 × 月間本数",
+    formulaVars: "単価: 3,000〜8,000円/エピソード",
+    sim: [
+      { label: "控えめ", value: "10", detail: "5,000円 × 20本" },
+      { label: "標準", value: "20", detail: "5,000円 × 40本" },
+      { label: "強気", value: "30", detail: "6,000円 × 50本" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "Whisper/Descript等でワークフロー確立。サンプル3本作成" },
+      { period: "Week 1-2", text: "ポッドキャスターコミュニティで無料サンプル提供" },
+      { period: "Month 1-2", text: "月額パッケージで5クライアント以上を確保" }
+    ]
+  },
+  {
+    id: 25, cat: "digital", catLabel: "デジタルプロダクト",
+    title: "AI生成画像のストック販売",
+    brief: "AI生成画像をストックフォトサイトに大量登録",
+    desc: "Midjourney/DALL-Eで生成した画像をストックフォトサイトに登録。特に「日本人のビジネスシーン」「日本の風景」は供給不足。初期作業のみでパッシブ収入化。",
+    revenueMin: 3, revenueMax: 15, costMin: 0, costMax: 2,
+    speed: "2〜4週間", score: 2,
+    formula: "月間売上 = 画像あたり平均収益 × 登録枚数",
+    formulaVars: "1枚: 30〜100円/月",
+    sim: [
+      { label: "控えめ", value: "3", detail: "30円 × 1,000枚" },
+      { label: "標準", value: "7.5", detail: "50円 × 1,500枚" },
+      { label: "強気", value: "15", detail: "75円 × 2,000枚" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "ニッチなカテゴリ（日本人ビジネス等）で200枚生成" },
+      { period: "Week 3-4", text: "Adobe Stock, Shutterstock, PIXTAに登録" },
+      { period: "Month 2-3", text: "月100枚ずつ追加。1,000枚到達でパッシブ収入が安定" }
+    ]
+  },
+
+  // ── C. B2B・サービスアービトラージ系 ──
+  {
+    id: 26, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "コールドメール代行スペシャリスト",
+    brief: "スタートアップ・中小企業のリード獲得をメールで代行",
+    desc: "コールドメールキャンペーンの企画・リスト作成・配信・フォローアップを一括代行。成果報酬型にすると企業は喜んで払う。地味だが誰もやりたがらない領域。",
+    revenueMin: 15, revenueMax: 40, costMin: 0, costMax: 3,
+    speed: "1〜2週間", score: 5,
+    formula: "月間売上 = 月額顧問料 × クライアント数 + 成果報酬",
+    formulaVars: "月額: 5〜15万円/社, 成果報酬: リード1件3,000〜10,000円",
+    sim: [
+      { label: "控えめ", value: "15", detail: "5万円 × 3社" },
+      { label: "標準", value: "28", detail: "7万円 × 4社" },
+      { label: "強気", value: "40", detail: "10万円 × 4社" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "メールテンプレートとリスト構築ツール（Apollo等）の習熟" },
+      { period: "Week 2", text: "無料トライアルで2社にキャンペーン実施" },
+      { period: "Month 1-2", text: "実績ベースで有料化。3〜5社でストック収入化" }
+    ]
+  },
+  {
+    id: 27, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "ナノインフルエンサー仲介サービス",
+    brief: "フォロワー1万人以下のクリエイターとブランドをマッチング",
+    desc: "大手代理店は大型案件のみ。フォロワー1,000〜10,000人のナノインフルエンサーはエンゲージメント率が高く費用対効果が良いがブランドとの接点がない。その仲介で手数料15〜20%。",
+    revenueMin: 15, revenueMax: 40, costMin: 0, costMax: 3,
+    speed: "2〜3週間", score: 3,
+    formula: "月間売上 = キャンペーン額 × 手数料率 × 月間件数",
+    formulaVars: "手数料: 15〜20%, キャンペーン: 5〜20万円",
+    sim: [
+      { label: "控えめ", value: "15", detail: "10万円 × 20% × 7.5件" },
+      { label: "標準", value: "24", detail: "12万円 × 20% × 10件" },
+      { label: "強気", value: "40", detail: "15万円 × 20% × 13件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "Instagram/TikTokでニッチ分野のナノインフルエンサー50人をリストアップ" },
+      { period: "Week 3-4", text: "D2Cブランド10社にアプローチ。最初のマッチング実施" },
+      { period: "Month 2-3", text: "マッチング実績を積み月10件以上のキャンペーンを運営" }
+    ]
+  },
+  {
+    id: 28, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "LinkedIn プロフィール最適化サービス",
+    brief: "転職者・経営者のLinkedInプロフィールを戦略的リデザイン",
+    desc: "多くのビジネスパーソンがLinkedInプロフィールを適当に書いている。キーワード最適化、ストーリーテリング、ビジュアル改善で成果が劇的に変わる。特にC-suiteや外資転職希望者に需要大。",
+    revenueMin: 15, revenueMax: 50, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 1件あたり報酬 × 月間受注数",
+    formulaVars: "報酬: 3〜8万円/件",
+    sim: [
+      { label: "控えめ", value: "15", detail: "3万円 × 5件" },
+      { label: "標準", value: "30", detail: "5万円 × 6件" },
+      { label: "強気", value: "50", detail: "8万円 × 6件" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "Before/Afterのサンプル3件作成（自分+知人のプロフィール）" },
+      { period: "Week 1-2", text: "LinkedIn上で毎日投稿しフォロワー構築。無料診断を5件提供" },
+      { period: "Month 1-2", text: "有料化。口コミ+LinkedIn内での認知で月5〜8件" }
+    ]
+  },
+  {
+    id: 29, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "提案書ライティング代行",
+    brief: "コンサル・ITベンダー向けにプロフェッショナルな提案書を代筆",
+    desc: "提案書の品質で受注率が大きく変わるが、専門のライターが少ない。ストーリー構成、データ可視化、デザインまで一括で請け負う。リピート率が非常に高い。",
+    revenueMin: 20, revenueMax: 80, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 1件あたり報酬 × 月間受注数",
+    formulaVars: "報酬: 5〜20万円/件",
+    sim: [
+      { label: "控えめ", value: "20", detail: "5万円 × 4件" },
+      { label: "標準", value: "40", detail: "10万円 × 4件" },
+      { label: "強気", value: "80", detail: "20万円 × 4件" }
+    ],
+    roadmap: [
+      { period: "Day 1-5", text: "サンプル提案書を3パターン作成（IT、コンサル、建設）" },
+      { period: "Week 1-2", text: "ランサーズ・ビザスクに登録。コンサルファームに直営業" },
+      { period: "Month 1-2", text: "月4〜5件のリピート案件を確保" }
+    ]
+  },
+  {
+    id: 30, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "ローカルSEO/MEO専門サービス",
+    brief: "個人店のGoogleマップ上位表示を支援",
+    desc: "Googleビジネスプロフィールの最適化、口コミ獲得戦略、ローカルキーワード対策に特化。SEO業者は大企業向けだが個人店のMEO対策は手薄。月額課金で積み上がる。",
+    revenueMin: 20, revenueMax: 100, costMin: 0, costMax: 3,
+    speed: "2〜3週間", score: 4,
+    formula: "月間売上 = 月額顧問料 × 契約数",
+    formulaVars: "月額: 2〜5万円/社",
+    sim: [
+      { label: "控えめ", value: "20", detail: "2万円 × 10社" },
+      { label: "標準", value: "50", detail: "2.5万円 × 20社" },
+      { label: "強気", value: "100", detail: "3.3万円 × 30社" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "自分の周辺の店舗10件のGBPを分析し改善点をまとめる" },
+      { period: "Week 2-3", text: "「無料GBP診断」を提供しながら3社と有料契約" },
+      { period: "Month 2-6", text: "月額契約を積み上げ。口コミで拡大し20社以上" }
+    ]
+  },
+  {
+    id: 31, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "契約書レビューサービス",
+    brief: "商業リース・NDA等を「わかりやすい日本語」でレビュー",
+    desc: "弁護士は高額、行政書士は敷居が高い。「安くて速い」のポジションが空いている。法的助言ではなく「わかりやすい日本語での要約と注意点の提示」として提供。",
+    revenueMin: 20, revenueMax: 80, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 1件あたり報酬 × 月間受注数",
+    formulaVars: "報酬: 3〜10万円/件",
+    sim: [
+      { label: "控えめ", value: "20", detail: "5万円 × 4件" },
+      { label: "標準", value: "40", detail: "8万円 × 5件" },
+      { label: "強気", value: "80", detail: "10万円 × 8件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "レビューテンプレートとチェックリストを作成" },
+      { period: "Week 2-3", text: "フリーランス・スタートアップコミュニティで無料レビュー提供" },
+      { period: "Month 1-2", text: "有料化し月4〜8件のペースを確立" }
+    ]
+  },
+  {
+    id: 32, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "クリエイターエコノミー運営代行",
+    brief: "YouTuber/インフルエンサーの経理・契約管理を代行",
+    desc: "クリエイターエコノミーは25兆円以上だがビジネス運営知識がないクリエイターだらけ。経理、契約管理、ブランドディール交渉、税務対応を「フラクショナルCOO」として代行。",
+    revenueMin: 30, revenueMax: 100, costMin: 0, costMax: 2,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = 月額リテーナー × クライアント数",
+    formulaVars: "リテーナー: 5〜20万円/人",
+    sim: [
+      { label: "控えめ", value: "30", detail: "10万円 × 3人" },
+      { label: "標準", value: "50", detail: "10万円 × 5人" },
+      { label: "強気", value: "100", detail: "20万円 × 5人" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "クリエイター向けの業務テンプレート一式を作成" },
+      { period: "Week 3-4", text: "中堅クリエイター（登録者1〜10万人）に直接DM営業" },
+      { period: "Month 2-3", text: "3〜5人のクライアントを確保。口コミで紹介獲得" }
+    ]
+  },
+  {
+    id: 33, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "プレゼン資料デザイン代行",
+    brief: "PowerPoint/Googleスライドのデザインリニューアルに特化",
+    desc: "1スライド1,500〜3,000円と単価が明確。多くのビジネスパーソンがプレゼン資料のデザインに苦手意識を持っている。テンプレート化すれば作業時間を大幅短縮可能。",
+    revenueMin: 15, revenueMax: 60, costMin: 0, costMax: 0,
+    speed: "即日〜1週間", score: 4,
+    formula: "月間売上 = 1スライドあたり単価 × 月間スライド数",
+    formulaVars: "単価: 1,500〜3,000円/スライド",
+    sim: [
+      { label: "控えめ", value: "15", detail: "1,500円 × 100スライド" },
+      { label: "標準", value: "30", detail: "2,000円 × 150スライド" },
+      { label: "強気", value: "60", detail: "3,000円 × 200スライド" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "Before/Afterのサンプル5件作成" },
+      { period: "Week 1", text: "ココナラ・ランサーズに出品。Xでも作例を投稿" },
+      { period: "Month 1-2", text: "法人向け月額パッケージを提案しリピート確保" }
+    ]
+  },
+  {
+    id: 34, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "不動産バードドッギング（物件発掘代行）",
+    brief: "空き家・ディストレス物件を発掘し不動産投資家にリード販売",
+    desc: "日本の空き家900万戸が宝の山。空き家を実際に足で探し、物件情報をまとめて不動産投資家に紹介料付きで販売。地味だが確実に需要がある。",
+    revenueMin: 10, revenueMax: 50, costMin: 0, costMax: 1,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = 紹介料 × 月間成約数",
+    formulaVars: "紹介料: 1〜5万円/件",
+    sim: [
+      { label: "控えめ", value: "10", detail: "2万円 × 5件" },
+      { label: "標準", value: "25", detail: "2.5万円 × 10件" },
+      { label: "強気", value: "50", detail: "5万円 × 10件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "地元の空き家バンク・登記簿を調査しリスト化" },
+      { period: "Week 2-3", text: "不動産投資家コミュニティに参加しニーズをヒアリング" },
+      { period: "Month 1-2", text: "物件リード販売を開始。月5〜10件の成約を目指す" }
+    ]
+  },
+  {
+    id: 35, cat: "b2b", catLabel: "B2B・アービトラージ",
+    title: "固定資産税減額申請代行",
+    brief: "過大評価されている物件の減額申請を成功報酬で代行",
+    desc: "30〜60%の物件が過大評価されているがほとんどの所有者が知らない。評価額を調査し減額申請を代行。完全成功報酬型で提案しやすい。",
+    revenueMin: 20, revenueMax: 70, costMin: 0, costMax: 2,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 成功報酬 × 月間成約数",
+    formulaVars: "報酬: 減額分の30〜50%（初年度）",
+    sim: [
+      { label: "控えめ", value: "20", detail: "4万円 × 5件" },
+      { label: "標準", value: "40", detail: "5万円 × 8件" },
+      { label: "強気", value: "70", detail: "7万円 × 10件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "固定資産税評価の仕組みと異議申し立てプロセスを学習" },
+      { period: "Week 3-4", text: "知人の物件で試験的に評価調査を実施" },
+      { period: "Month 2-3", text: "成功実績をもとに「完全成功報酬」で集客" }
+    ]
+  },
+
+  // ── D. ローカルサービス系 ──
+  {
+    id: 36, cat: "local", catLabel: "ローカルサービス",
+    title: "デジタル遺品整理サービス",
+    brief: "故人のSNS・クラウドデータ・サブスクを遺族に代わり整理",
+    desc: "故人のSNSアカウント、クラウドデータ、サブスク、パスワードの整理を遺族に代わって実施。デリケートなテーマで需要はあるが専門サービスがほぼ存在しない。高齢化社会で市場は拡大一方。",
+    revenueMin: 20, revenueMax: 50, costMin: 0, costMax: 2,
+    speed: "1〜2週間", score: 4,
+    formula: "月間売上 = 1件あたり報酬 × 月間受注数",
+    formulaVars: "報酬: 3〜5万円/件",
+    sim: [
+      { label: "控えめ", value: "20", detail: "4万円 × 5件" },
+      { label: "標準", value: "32", detail: "4万円 × 8件" },
+      { label: "強気", value: "50", detail: "5万円 × 10件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "主要サービス（SNS, Google, Apple, サブスク各社）の削除/移行手順をマニュアル化" },
+      { period: "Week 2-3", text: "葬儀社・終活カウンセラーとの連携を模索" },
+      { period: "Month 1-2", text: "葬儀社からの紹介で月5〜10件を安定受注" }
+    ]
+  },
+  {
+    id: 37, cat: "local", catLabel: "ローカルサービス",
+    title: "墓石クリーニング・墓地メンテナンス",
+    brief: "専用洗剤で墓石清掃。利益率60〜80%",
+    desc: "材料費は1件200〜500円で利益率60〜80%。高齢化と地方過疎化で墓参りに行けない家族が増え代行需要が伸びている。お盆・お彼岸は特に繁忙期。",
+    revenueMin: 5, revenueMax: 30, costMin: 0, costMax: 1,
+    speed: "即日〜1週間", score: 3,
+    formula: "月間売上 = 1件あたり料金 × 月間件数",
+    formulaVars: "料金: 5,000〜30,000円/件, 材料費: 200〜500円",
+    sim: [
+      { label: "控えめ", value: "5", detail: "5,000円 × 10件" },
+      { label: "標準", value: "15", detail: "10,000円 × 15件" },
+      { label: "強気", value: "30", detail: "15,000円 × 20件" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "必要な洗剤・道具を購入（1万円以下）。清掃手順を習得" },
+      { period: "Week 1", text: "ジモティー、地域のチラシで集客開始" },
+      { period: "Month 1-2", text: "口コミと季節需要（お盆前）で件数拡大" }
+    ]
+  },
+  {
+    id: 38, cat: "local", catLabel: "ローカルサービス",
+    title: "高圧洗浄・網戸張替え出張サービス",
+    brief: "住宅の高圧洗浄と網戸張替えを出張で提供",
+    desc: "「地味すぎて」起業家の目に入らない領域。既存業者はWeb集客していない。網戸張替えは30分の練習で習得可能。高圧洗浄機は1〜3万円で購入できる。",
+    revenueMin: 15, revenueMax: 50, costMin: 2, costMax: 4,
+    speed: "即日〜1週間", score: 4,
+    formula: "月間売上 = 1件あたり料金 × 月間件数",
+    formulaVars: "高圧洗浄: 1〜5万円/件, 網戸: 2,000〜4,000円/枚",
+    sim: [
+      { label: "控えめ", value: "15", detail: "洗浄2万×5件 + 網戸2万" },
+      { label: "標準", value: "30", detail: "洗浄3万×8件 + 網戸6万" },
+      { label: "強気", value: "50", detail: "洗浄3万×12件 + 網戸14万" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "高圧洗浄機と網戸張替え道具を購入。練習" },
+      { period: "Week 1", text: "ジモティー・地域FB・チラシで集客開始" },
+      { period: "Month 1-2", text: "口コミ+リピートで月15件以上を安定化" }
+    ]
+  },
+  {
+    id: 39, cat: "local", catLabel: "ローカルサービス",
+    title: "ペット排泄物回収サービス（サブスク型）",
+    brief: "犬の排泄物を定期回収するサブスクリプション",
+    desc: "米国では年収$100,000超の事業者も存在。日本の犬700万頭に対しこのサービスはほぼゼロ。月額3,000〜5,000円のサブスクで週1〜2回回収。",
+    revenueMin: 15, revenueMax: 50, costMin: 0, costMax: 1,
+    speed: "即日〜1週間", score: 3,
+    formula: "月間売上 = 月額料金 × 契約世帯数",
+    formulaVars: "月額: 3,000〜5,000円/世帯",
+    sim: [
+      { label: "控えめ", value: "15", detail: "3,000円 × 50世帯" },
+      { label: "標準", value: "30", detail: "4,000円 × 75世帯" },
+      { label: "強気", value: "50", detail: "5,000円 × 100世帯" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "回収道具を購入（1万円以下）。ルートを設計" },
+      { period: "Week 1-2", text: "ペット飼育率の高い住宅街でポスティング" },
+      { period: "Month 1-3", text: "50世帯以上でサブスク収入を安定化" }
+    ]
+  },
+  {
+    id: 40, cat: "local", catLabel: "ローカルサービス",
+    title: "シニア向けスマホ・デジタル教室（出張型）",
+    brief: "高齢者の自宅に訪問してスマホの使い方を個別指導",
+    desc: "大手キャリアの無料教室は存在するが個別・丁寧・自宅訪問型は圧倒的に不足。3,600万人の高齢者市場。1回3,000〜8,000円で週3〜4回訪問すれば月20万円以上。",
+    revenueMin: 15, revenueMax: 40, costMin: 0, costMax: 0.5,
+    speed: "即日〜1週間", score: 4,
+    formula: "月間売上 = 1回あたり料金 × 月間レッスン数",
+    formulaVars: "料金: 3,000〜8,000円/回（1〜2時間）",
+    sim: [
+      { label: "控えめ", value: "15", detail: "5,000円 × 30回" },
+      { label: "標準", value: "24", detail: "6,000円 × 40回" },
+      { label: "強気", value: "40", detail: "8,000円 × 50回" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "カリキュラム作成（LINE、写真、マップ等の基本操作）" },
+      { period: "Week 1", text: "地域の掲示板、シルバー人材センター、チラシで告知" },
+      { period: "Month 1-2", text: "口コミで拡大。定期レッスン契約で月収安定化" }
+    ]
+  },
+  {
+    id: 41, cat: "local", catLabel: "ローカルサービス",
+    title: "VIP待ち行列代行",
+    brief: "コンサートチケット・限定品発売・人気店に代わりに並ぶ",
+    desc: "ニッチすぎて「ビジネス」と認識されていないが都市部で安定需要。1件8,000〜15,000円。限定スニーカーの発売日やコンサートチケットの行列で需要ピーク。",
+    revenueMin: 8, revenueMax: 35, costMin: 0, costMax: 0,
+    speed: "即日", score: 2,
+    formula: "月間売上 = 1件あたり報酬 × 月間依頼数",
+    formulaVars: "報酬: 8,000〜15,000円/件",
+    sim: [
+      { label: "控えめ", value: "8", detail: "8,000円 × 10件" },
+      { label: "標準", value: "18", detail: "12,000円 × 15件" },
+      { label: "強気", value: "35", detail: "14,000円 × 25件" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "タイムチケット・ジモティーに出品" },
+      { period: "Week 1-2", text: "限定品発売カレンダーを作成し需要を予測" },
+      { period: "Month 1-2", text: "リピーター獲得。スタッフ雇用で並行対応" }
+    ]
+  },
+  {
+    id: 42, cat: "local", catLabel: "ローカルサービス",
+    title: "商業キッチンフード清掃（レンジフード専門）",
+    brief: "飲食店のレンジフード清掃。法定義務で安定需要",
+    desc: "消防法で定期清掃が必要なため需要が安定。リピート率が異常に高い（四半期ごと）。1件3〜10万円で1人でも年収700万円以上可能。",
+    revenueMin: 50, revenueMax: 150, costMin: 5, costMax: 20,
+    speed: "2〜4週間", score: 4,
+    formula: "月間売上 = 1件あたり料金 × 月間件数",
+    formulaVars: "料金: 3〜10万円/件",
+    sim: [
+      { label: "控えめ", value: "50", detail: "5万円 × 10件" },
+      { label: "標準", value: "80", detail: "5万円 × 16件" },
+      { label: "強気", value: "150", detail: "7.5万円 × 20件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "清掃技術の研修受講。機材購入（5〜20万円）" },
+      { period: "Week 3-4", text: "飲食店に直接営業。初回割引で5件受注" },
+      { period: "Month 2-3", text: "四半期リピートが回り始め月10件以上で安定" }
+    ]
+  },
+  {
+    id: 43, cat: "local", catLabel: "ローカルサービス",
+    title: "ボディダブル（集中作業の付き添い）サービス",
+    brief: "Zoomで「ただ一緒にいる」ことで集中を支援する低負荷ビジネス",
+    desc: "ADHD等で一人では集中できない人のそばにZoomで「ただ座っている」サービス。海外で急成長中。自分の作業をしながら報酬を得られる究極の低負荷ビジネス。",
+    revenueMin: 5, revenueMax: 20, costMin: 0, costMax: 0,
+    speed: "即日", score: 2,
+    formula: "月間売上 = 時間あたり料金 × 月間稼働時間",
+    formulaVars: "時給: 1,500〜3,000円",
+    sim: [
+      { label: "控えめ", value: "5", detail: "1,500円 × 33h" },
+      { label: "標準", value: "12", detail: "2,000円 × 60h" },
+      { label: "強気", value: "20", detail: "2,500円 × 80h" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "サービス内容を決定。タイムチケット・ストアカに出品" },
+      { period: "Week 1-2", text: "ADHDコミュニティで告知。最初の10セッションを実施" },
+      { period: "Month 1-2", text: "定期利用者を確保。グループセッション化で効率アップ" }
+    ]
+  },
+  {
+    id: 44, cat: "local", catLabel: "ローカルサービス",
+    title: "マイクロイベント企画（25名以下特化）",
+    brief: "少人数ワークショップ・プライベートディナー等の企画運営",
+    desc: "大手は大型案件狙いで小規模市場は手薄。ネットワーキングブランチ、ワークショップ、テーマ別ディナーを月3〜5回企画。参加費+スポンサー料で収益化。",
+    revenueMin: 20, revenueMax: 60, costMin: 0, costMax: 5,
+    speed: "2〜3週間", score: 3,
+    formula: "月間売上 = (参加費 × 人数 × 開催数) + スポンサー料",
+    formulaVars: "参加費: 3,000〜10,000円/人",
+    sim: [
+      { label: "控えめ", value: "20", detail: "5,000円 × 20人 × 2回" },
+      { label: "標準", value: "36", detail: "6,000円 × 20人 × 3回" },
+      { label: "強気", value: "60", detail: "8,000円 × 20人 × 3回 + スポンサー12万" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "テーマ決定。会場確保（レンタルスペース or 飲食店貸切）" },
+      { period: "Week 2-3", text: "SNSとPeatixで告知。最初のイベント開催" },
+      { period: "Month 1-2", text: "月3〜5回開催のサイクルを確立。コミュニティ化" }
+    ]
+  },
+  {
+    id: 45, cat: "local", catLabel: "ローカルサービス",
+    title: "エコ葬儀ファシリテーション",
+    brief: "自然葬・樹木葬のナビゲーション＋仲介",
+    desc: "葬儀業界は情報格差が大きく、エコ志向の遺族が増えているが選択肢がわかりにくい。樹木葬・海洋散骨等のナビゲーションサービスとして仲介手数料を得る。",
+    revenueMin: 20, revenueMax: 80, costMin: 0, costMax: 3,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = 仲介手数料 × 月間成約数",
+    formulaVars: "手数料: 3〜10万円/件",
+    sim: [
+      { label: "控えめ", value: "20", detail: "5万円 × 4件" },
+      { label: "標準", value: "40", detail: "5万円 × 8件" },
+      { label: "強気", value: "80", detail: "8万円 × 10件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "各種エコ葬儀サービスをリサーチし比較データベース構築" },
+      { period: "Week 3-4", text: "Webサイト立ち上げ。終活関連メディアへの露出" },
+      { period: "Month 2-3", text: "問い合わせ→成約のファネル確立。月4〜10件" }
+    ]
+  },
+
+  // ── E. 海外トレンド日本未上陸系 ──
+  {
+    id: 46, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "AI回顧録・自分史ライティング",
+    brief: "AI音声書き起こし＋編集で高齢者のライフストーリーを書籍化",
+    desc: "中国の若手起業家が実践中のモデル。音声インタビューをAIで書き起こし→編集→製本。日本の超高齢社会で巨大な潜在需要。1冊5〜10万円の高単価。",
+    revenueMin: 25, revenueMax: 80, costMin: 2, costMax: 5,
+    speed: "2〜4週間", score: 4,
+    formula: "月間売上 = 1冊あたり報酬 × 月間納品数",
+    formulaVars: "報酬: 5〜10万円/冊",
+    sim: [
+      { label: "控えめ", value: "25", detail: "5万円 × 5冊" },
+      { label: "標準", value: "48", detail: "8万円 × 6冊" },
+      { label: "強気", value: "80", detail: "10万円 × 8冊" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "インタビューテンプレートと製本フローを確立" },
+      { period: "Week 2-3", text: "シニアコミュニティ・介護施設でチラシ配布" },
+      { period: "Month 1-2", text: "月5冊以上の受注を確保。介護施設との提携で安定化" }
+    ]
+  },
+  {
+    id: 47, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "AI婚活コーチング",
+    brief: "AIパーソナリティ分析＋デートプレップ",
+    desc: "中国で若者に人気のモデル。AIでパーソナリティを分析し相性の良いタイプを提案、デートの会話練習をAIチャットボットで提供。日本の婚姻率低下で市場ポテンシャル大。",
+    revenueMin: 20, revenueMax: 60, costMin: 0, costMax: 5,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = 月額会費 × 会員数 + コーチング単発料",
+    formulaVars: "月額: 5,000〜10,000円, 単発: 1〜3万円",
+    sim: [
+      { label: "控えめ", value: "20", detail: "月額5,000円×30人 + 単発2万×2.5件" },
+      { label: "標準", value: "40", detail: "月額8,000円×30人 + 単発2万×8件" },
+      { label: "強気", value: "60", detail: "月額10,000円×40人 + 単発3万×7件" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "パーソナリティ分析プロンプトとデートシミュレーションを設計" },
+      { period: "Week 3-4", text: "マッチングアプリユーザーコミュニティで無料体験提供" },
+      { period: "Month 2-3", text: "有料会員30人以上を確保" }
+    ]
+  },
+  {
+    id: 48, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "発酵食品サブスクリプションキット",
+    brief: "キムチ・コンブチャ・味噌等の自家製キットを月額配送",
+    desc: "腸活ブーム×手作り志向の交差点。韓国発トレンド。毎月異なる発酵食品の材料・レシピ・道具がセットで届く。発酵ファンのコミュニティ化でリテンション強化。",
+    revenueMin: 50, revenueMax: 120, costMin: 8, costMax: 15,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 月額料金 × 購読者数",
+    formulaVars: "月額: 5,000〜8,000円",
+    sim: [
+      { label: "控えめ", value: "50", detail: "5,000円 × 100人" },
+      { label: "標準", value: "80", detail: "5,000円 × 160人" },
+      { label: "強気", value: "120", detail: "6,000円 × 200人" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "レシピ開発＋材料の仕入れルート確保。パッケージデザイン" },
+      { period: "Month 2", text: "クラウドファンディングで先行販売。SNSで発酵コミュニティ構築" },
+      { period: "Month 3-4", text: "定期購読100人突破を目指す" }
+    ]
+  },
+  {
+    id: 49, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "中国EC仕入れ→日本転売アービトラージ",
+    brief: "Taobao/1688から仕入れメルカリ等で販売",
+    desc: "台湾で確立されたモデル。関税・送料差でもマージン確保可能。AI価格モニタリングBotで利益率の高い商品を自動検出。従来のせどりとは仕入れルートが異なる。",
+    revenueMin: 20, revenueMax: 100, costMin: 5, costMax: 20,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = (販売価格 - 仕入原価 - 送料 - 手数料) × 月間販売数",
+    formulaVars: "粗利率: 30〜50%",
+    sim: [
+      { label: "控えめ", value: "20", detail: "粗利2,000円 × 100個" },
+      { label: "標準", value: "50", detail: "粗利2,500円 × 200個" },
+      { label: "強気", value: "100", detail: "粗利3,000円 × 333個" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "Taobao/1688のリサーチ。価格差のある商品カテゴリを特定" },
+      { period: "Week 2-3", text: "テスト仕入れ10〜20点。メルカリで販売開始" },
+      { period: "Month 1-2", text: "利益率の高い商品に絞りリピート仕入れ拡大" }
+    ]
+  },
+  {
+    id: 50, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "日本製品の東南アジア向けEC（逆越境EC）",
+    brief: "日本のスキンケア・文房具・食品をShopee/Lazadaで販売",
+    desc: "越境ECは「中国→日本」が主流だが「日本→東南アジア」の個人セラーは極めて少ない。日本製品のブランド力が東南アジアで高く、プレミアム価格で販売可能。",
+    revenueMin: 50, revenueMax: 200, costMin: 10, costMax: 20,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = (販売価格 - 仕入原価 - 送料 - プラットフォーム手数料) × 月間販売数",
+    formulaVars: "粗利率: 40〜60%",
+    sim: [
+      { label: "控えめ", value: "50", detail: "粗利1,500円 × 333個" },
+      { label: "標準", value: "100", detail: "粗利2,000円 × 500個" },
+      { label: "強気", value: "200", detail: "粗利2,500円 × 800個" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "Shopee/Lazadaのセラーアカウント開設。売れ筋リサーチ" },
+      { period: "Week 3-4", text: "テスト出品10〜20商品。国際配送ルート確保" },
+      { period: "Month 2-3", text: "売れ筋商品に絞り在庫拡大。月500個以上販売を目指す" }
+    ]
+  },
+  {
+    id: 51, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "ライブリセール（トレカブレイク配信）",
+    brief: "トレカ開封をライブ配信しリアルタイムで視聴者に販売",
+    desc: "トレーディングカードの開封をTikTok/YouTube Liveで配信しリアルタイムで視聴者にスロット販売。ホビー×ライブコマースの新形態。海外で急成長中。",
+    revenueMin: 20, revenueMax: 50, costMin: 2, costMax: 10,
+    speed: "2〜3週間", score: 3,
+    formula: "月間売上 = (スロット販売額 - カード仕入額) × 月間配信数",
+    formulaVars: "1配信粗利: 1〜5万円",
+    sim: [
+      { label: "控えめ", value: "20", detail: "粗利2万円 × 10配信" },
+      { label: "標準", value: "30", detail: "粗利2.5万円 × 12配信" },
+      { label: "強気", value: "50", detail: "粗利4万円 × 12配信" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "配信環境整備。開封用カードを仕入れ" },
+      { period: "Week 2-3", text: "テスト配信開始。集客はTikTok/X" },
+      { period: "Month 1-2", text: "視聴者コミュニティ化し週3回配信で安定" }
+    ]
+  },
+  {
+    id: 52, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "食品官能テスト参加＋テスター仲介",
+    brief: "食品メーカーの新商品テストに参加し報酬を得る＋仲介",
+    desc: "食品メーカーの新商品テストに有償で参加するだけでなく、テスター仲介サービスも展開可能。冗談みたいだが実際に有償で存在する合法ビジネス。",
+    revenueMin: 4, revenueMax: 50, costMin: 0, costMax: 0,
+    speed: "1〜2週間", score: 2,
+    formula: "月間売上 = (自己参加報酬) + (仲介手数料 × テスター数 × 案件数)",
+    formulaVars: "参加: 5,000〜25,000円/回, 仲介: 1,000〜3,000円/人",
+    sim: [
+      { label: "控えめ", value: "4", detail: "自分10,000円×2回 + 仲介2万" },
+      { label: "標準", value: "20", detail: "自分15,000円×2回 + 仲介17万" },
+      { label: "強気", value: "50", detail: "自分20,000円×3回 + 仲介44万" }
+    ],
+    roadmap: [
+      { period: "Day 1-3", text: "複数のリサーチ会社に登録" },
+      { period: "Week 1-2", text: "テスト参加しフローを理解。並行してテスター仲介の仕組みを構築" },
+      { period: "Month 1-2", text: "仲介ビジネスを開始。テスター50人以上をリスト化" }
+    ]
+  },
+  {
+    id: 53, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "「旅するおうち」サブスクリプションボックス",
+    brief: "毎月特定の国のスナック・クラフト・ミニ語学レッスンが届く体験型サブスク",
+    desc: "海外→日本向けの「日本ボックス」はあるが逆がない。毎月異なる国にフォーカスしたスナック、文房具、ミニ語学カード、文化解説ブックレットのセット。",
+    revenueMin: 40, revenueMax: 100, costMin: 5, costMax: 10,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 月額料金 × 購読者数",
+    formulaVars: "月額: 4,000〜6,000円",
+    sim: [
+      { label: "控えめ", value: "40", detail: "4,000円 × 100人" },
+      { label: "標準", value: "60", detail: "5,000円 × 120人" },
+      { label: "強気", value: "100", detail: "5,000円 × 200人" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "最初の3ヶ国分のキュレーション。仕入れルート確保" },
+      { period: "Month 2", text: "SNSでティーザー開始。Makuakeで先行販売" },
+      { period: "Month 3-4", text: "定期購読100人を目指す" }
+    ]
+  },
+  {
+    id: 54, cat: "overseas", catLabel: "海外トレンド未上陸",
+    title: "シニア向けスマートホーム設置サービス",
+    brief: "見守りカメラ・スマートスピーカー等のセットアップを高齢者宅で代行",
+    desc: "市販のスマートデバイスを購入し、高齢者宅でセットアップ・使い方レクチャーを行う。機器代は顧客負担、設置料が純粋な利益。介護施設との提携も有望。",
+    revenueMin: 10, revenueMax: 40, costMin: 0, costMax: 1,
+    speed: "1〜2週間", score: 3,
+    formula: "月間売上 = 設置料 × 月間件数",
+    formulaVars: "設置料: 1〜3万円/件",
+    sim: [
+      { label: "控えめ", value: "10", detail: "1万円 × 10件" },
+      { label: "標準", value: "24", detail: "2万円 × 12件" },
+      { label: "強気", value: "40", detail: "2万円 × 20件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "主要スマートデバイスのセットアップ手順をマニュアル化" },
+      { period: "Week 2-3", text: "地域包括支援センター、介護事業所に営業" },
+      { period: "Month 1-2", text: "紹介ルート確立で月10〜20件安定" }
+    ]
+  },
+
+  // ── F. ニッチ特化系 ──
+  {
+    id: 55, cat: "niche", catLabel: "ニッチ特化",
+    title: "ドメイン投資＆フリッピング",
+    brief: "割安なドメイン名を購入しスタートアップ等に高値で売却",
+    desc: "期限切れドメインの中に掘り出し物がある。.jpドメインは海外投資家が参入しにくく日本語話者有利。1つ1,000円で取得し5〜50万円で売却できるケースも。",
+    revenueMin: 5, revenueMax: 50, costMin: 1, costMax: 3,
+    speed: "2〜4週間", score: 2,
+    formula: "月間売上 = 平均売却額 × 月間成約数 - 維持費",
+    formulaVars: "売却額: 1〜50万円/件",
+    sim: [
+      { label: "控えめ", value: "5", detail: "5万円 × 1件" },
+      { label: "標準", value: "20", detail: "10万円 × 2件" },
+      { label: "強気", value: "50", detail: "25万円 × 2件" }
+    ],
+    roadmap: [
+      { period: "Week 1", text: "ドメイン査定ツールを学習。期限切れドメインリストを分析" },
+      { period: "Week 2-4", text: "有望ドメイン10〜20個を取得（予算1〜3万円）" },
+      { period: "Month 2-3", text: "Sedo、Afternic等で出品。トレンド業界のドメインを狙い撃ち" }
+    ]
+  },
+  {
+    id: 56, cat: "niche", catLabel: "ニッチ特化",
+    title: "eスポーツコーチング",
+    brief: "Valorant, LoL, Apex等のスキル向上コーチング",
+    desc: "ゲームに課金するユーザーはスキル向上にも支払い意向が高い。ランクの高いプレイヤーが参入障壁。1時間3,000〜10,000円で指導。",
+    revenueMin: 20, revenueMax: 100, costMin: 0, costMax: 0,
+    speed: "即日〜1週間", score: 3,
+    formula: "月間売上 = 時間あたり料金 × 月間コーチング時間",
+    formulaVars: "時給: 3,000〜10,000円",
+    sim: [
+      { label: "控えめ", value: "20", detail: "4,000円 × 50h" },
+      { label: "標準", value: "50", detail: "5,000円 × 100h" },
+      { label: "強気", value: "100", detail: "10,000円 × 100h" }
+    ],
+    roadmap: [
+      { period: "Day 1", text: "プロフィール作成。ランク証明のスクリーンショット準備" },
+      { period: "Week 1", text: "ココナラ・スキルタウン等に出品。ゲーミングコミュニティで宣伝" },
+      { period: "Month 1-2", text: "リピーター確保。パッケージ（5回セット割引）で単価安定化" }
+    ]
+  },
+  {
+    id: 57, cat: "niche", catLabel: "ニッチ特化",
+    title: "ニッチ機材レンタル事業",
+    brief: "3Dプリンター・照明セット等、高額＆低頻度使用機材のレンタル",
+    desc: "年に数回しか使わないが購入すると高額な機材を日額/週額でレンタル。ジモティー、自社LPで集客。在庫を増やすことで種類の壁が参入障壁になる。",
+    revenueMin: 5, revenueMax: 30, costMin: 5, costMax: 20,
+    speed: "2〜4週間", score: 2,
+    formula: "月間売上 = 1回あたりレンタル料 × 月間レンタル回数",
+    formulaVars: "レンタル料: 3,000〜30,000円/回",
+    sim: [
+      { label: "控えめ", value: "5", detail: "5,000円 × 10回" },
+      { label: "標準", value: "15", detail: "7,500円 × 20回" },
+      { label: "強気", value: "30", detail: "10,000円 × 30回" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "地域で需要の高い機材をリサーチ。最初の3〜5台を準備" },
+      { period: "Week 3-4", text: "ジモティー・地域FB・LP開設で集客" },
+      { period: "Month 2-3", text: "利益で新機材を追加購入。ラインナップ拡大で優位性確保" }
+    ]
+  },
+  {
+    id: 58, cat: "niche", catLabel: "ニッチ特化",
+    title: "業界ベンチマークデータサービス",
+    brief: "特定業界の運営データを収集→分析→サブスク販売",
+    desc: "飲食店の原価率、美容室の客単価、ECの転換率等、特定業界の運営データを収集・分析しサブスクリプションで販売。データが蓄積するほど価値が増すフライホイール効果。",
+    revenueMin: 20, revenueMax: 100, costMin: 0, costMax: 5,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 月額サブスク料 × 購読企業数",
+    formulaVars: "月額: 1〜5万円/社",
+    sim: [
+      { label: "控えめ", value: "20", detail: "2万円 × 10社" },
+      { label: "標準", value: "50", detail: "2.5万円 × 20社" },
+      { label: "強気", value: "100", detail: "3万円 × 33社" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "対象業界を決定。初期データ収集方法（アンケート＋公開情報）を確立" },
+      { period: "Month 2", text: "無料レポートを公開しリード獲得" },
+      { period: "Month 3-4", text: "有料サブスク開始。データ量の増加で解約率を下げる" }
+    ]
+  },
+  {
+    id: 59, cat: "niche", catLabel: "ニッチ特化",
+    title: "市場調査レポート販売",
+    brief: "ニッチ業界の調査レポートを制作販売",
+    desc: "大手調査会社は1本50〜100万円だが、ニッチ業界の3〜10万円のレポートは空白地帯。AI活用で調査・執筆を効率化すれば1本1〜2週間で作成可能。",
+    revenueMin: 15, revenueMax: 80, costMin: 0, costMax: 3,
+    speed: "2〜4週間", score: 3,
+    formula: "月間売上 = レポート単価 × 月間販売数",
+    formulaVars: "単価: 3〜10万円/本",
+    sim: [
+      { label: "控えめ", value: "15", detail: "5万円 × 3本" },
+      { label: "標準", value: "40", detail: "5万円 × 8本" },
+      { label: "強気", value: "80", detail: "8万円 × 10本" }
+    ],
+    roadmap: [
+      { period: "Week 1-2", text: "需要のあるニッチテーマを3つ特定。最初のレポートを執筆" },
+      { period: "Week 3-4", text: "Gumroad/note/自社サイトで販売開始" },
+      { period: "Month 2-3", text: "ラインナップ拡大。業界メディアへの露出で認知獲得" }
+    ]
+  },
+  {
+    id: 60, cat: "niche", catLabel: "ニッチ特化",
+    title: "ドローン撮影・点検サービス",
+    brief: "不動産空撮1件1〜5万円、建築物点検1件3〜10万円",
+    desc: "不動産空撮と建築物の外壁・屋根点検。国家資格（無人航空機操縦士）があれば信頼性UP。資格取得は数万円〜だが、取得後は高単価案件を受注可能。",
+    revenueMin: 25, revenueMax: 80, costMin: 10, costMax: 20,
+    speed: "1〜2ヶ月", score: 3,
+    formula: "月間売上 = 1件あたり報酬 × 月間件数",
+    formulaVars: "空撮: 1〜5万円, 点検: 3〜10万円",
+    sim: [
+      { label: "控えめ", value: "25", detail: "空撮2万×8件 + 点検3万×3件" },
+      { label: "標準", value: "50", detail: "空撮3万×8件 + 点検5万×5件" },
+      { label: "強気", value: "80", detail: "空撮3万×10件 + 点検5万×10件" }
+    ],
+    roadmap: [
+      { period: "Month 1", text: "ドローン購入＋操縦練習。国家資格の取得申請" },
+      { period: "Month 2", text: "不動産会社に空撮サンプルを持って営業" },
+      { period: "Month 3-4", text: "月10件以上のペースを確立。点検案件も並行受注" }
+    ]
+  }
+];
+
+// ── Render Logic ──
+const container = document.getElementById('ideasContainer');
+const filterBtns = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+const sortRadios = document.querySelectorAll('input[name="sort"]');
+const filterCount = document.getElementById('filterCount');
+const noResults = document.getElementById('noResults');
+const toggleAllBtn = document.getElementById('toggleAll');
+
+const catMap = {
+  ai: "AI・テック", digital: "デジタルプロダクト", b2b: "B2B・アービトラージ",
+  local: "ローカルサービス", overseas: "海外トレンド未上陸", niche: "ニッチ特化"
+};
+const catOrder = ["ai", "digital", "b2b", "local", "overseas", "niche"];
+const tagClass = { ai: "tag-ai", digital: "tag-digital", b2b: "tag-b2b", local: "tag-local", overseas: "tag-overseas", niche: "tag-niche" };
+
+function starsHTML(n) {
+  return '<span class="stars">' + '★'.repeat(n) + '☆'.repeat(5-n) + '</span>';
+}
+
+function renderCard(idea, idx) {
+  const avgRev = ((idea.revenueMin + idea.revenueMax) / 2).toFixed(0);
+  return `
+    <div class="idea-card" data-id="${idea.id}" data-cat="${idea.cat}" data-revenue="${avgRev}" data-cost="${idea.costMin}">
+      <div class="card-header" onclick="toggleCard(this)">
+        <span class="card-number">${String(idx).padStart(2,'0')}</span>
+        <div class="card-title-wrap">
+          <h3>${idea.title}</h3>
+          <div class="card-brief">${idea.brief}</div>
+        </div>
+        <div class="card-meta">
+          <span class="tag ${tagClass[idea.cat]}">${idea.catLabel}</span>
+          <span class="revenue-badge">${idea.revenueMin}〜${idea.revenueMax}万/月</span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </div>
+      </div>
+      <div class="card-detail">
+        <p class="detail-desc">${idea.desc}</p>
+        <div class="detail-grid">
+          <div class="detail-box">
+            <div class="detail-box-label">月収レンジ</div>
+            <div class="detail-box-value">${idea.revenueMin}〜${idea.revenueMax}万円</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">初期費用</div>
+            <div class="detail-box-value">${idea.costMin === 0 && idea.costMax === 0 ? '0円' : idea.costMin + '〜' + idea.costMax + '万円'}</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">収益化までの期間</div>
+            <div class="detail-box-value">${idea.speed}</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-box-label">総合評価</div>
+            <div class="detail-box-value">${starsHTML(idea.score)}</div>
+          </div>
+        </div>
+        <div class="sim-box">
+          <div class="sim-title">収益シミュレーション</div>
+          <div class="sim-formula">${idea.formula}<br><small>${idea.formulaVars}</small></div>
+          <div class="sim-result">
+            ${idea.sim.map(s => `
+              <div class="sim-scenario">
+                <div class="sim-scenario-label">${s.label}</div>
+                <div class="sim-scenario-value">${s.value}<span class="sim-scenario-unit">万円/月</span></div>
+                <div class="sim-scenario-label">${s.detail}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="roadmap">
+          <div class="roadmap-title">立ち上げロードマップ</div>
+          <div class="roadmap-steps">
+            ${idea.roadmap.map(r => `
+              <div class="roadmap-step">
+                <div class="roadmap-step-period">${r.period}</div>
+                <div class="roadmap-dot-line"><div class="roadmap-dot"></div><div class="roadmap-line"></div></div>
+                <div class="roadmap-step-text">${r.text}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function getFilteredSorted() {
+  const filter = document.querySelector('.filter-btn.active').dataset.filter;
+  const search = searchInput.value.toLowerCase();
+  const sort = document.querySelector('input[name="sort"]:checked').value;
+
+  let items = IDEAS.filter(i => {
+    if (filter !== 'all' && i.cat !== filter) return false;
+    if (search && !(i.title.toLowerCase().includes(search) || i.brief.toLowerCase().includes(search) || i.desc.toLowerCase().includes(search) || i.catLabel.includes(search))) return false;
+    return true;
+  });
+
+  if (sort === 'revenue-desc') items.sort((a, b) => ((b.revenueMin+b.revenueMax)/2) - ((a.revenueMin+a.revenueMax)/2));
+  else if (sort === 'cost-asc') items.sort((a, b) => a.costMin - b.costMin || a.costMax - b.costMax);
+
+  return items;
+}
+
+function render() {
+  const items = getFilteredSorted();
+  const sort = document.querySelector('input[name="sort"]:checked').value;
+
+  if (items.length === 0) {
+    container.innerHTML = '';
+    noResults.style.display = 'block';
+    filterCount.textContent = '0件';
+    return;
+  }
+  noResults.style.display = 'none';
+  filterCount.textContent = items.length + '件';
+
+  if (sort !== 'default') {
+    container.innerHTML = items.map((idea, i) => renderCard(idea, i + 1)).join('');
+  } else {
+    let html = '';
+    let idx = 1;
+    for (const cat of catOrder) {
+      const catItems = items.filter(i => i.cat === cat);
+      if (catItems.length === 0) continue;
+      html += `<div class="category-section"><div class="category-header"><h2>${catMap[cat]}</h2><span class="count">${catItems.length}個</span></div>`;
+      catItems.forEach(idea => { html += renderCard(idea, idx++); });
+      html += `</div>`;
+    }
+    container.innerHTML = html;
+  }
+}
+
+function toggleCard(el) {
+  el.closest('.idea-card').classList.toggle('open');
+}
+
+filterBtns.forEach(btn => btn.addEventListener('click', () => {
+  filterBtns.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}));
+searchInput.addEventListener('input', render);
+sortRadios.forEach(r => r.addEventListener('change', render));
+
+let allOpen = false;
+toggleAllBtn.addEventListener('click', () => {
+  allOpen = !allOpen;
+  document.querySelectorAll('.idea-card').forEach(c => {
+    if (allOpen) c.classList.add('open'); else c.classList.remove('open');
+  });
+  toggleAllBtn.textContent = allOpen ? 'すべて閉じる' : 'すべて開く';
+});
+
+// Stats
+(function updateStats() {
+  document.getElementById('statTotal').textContent = IDEAS.length;
+  const avgRev = Math.round(IDEAS.reduce((s, i) => s + (i.revenueMin + i.revenueMax) / 2, 0) / IDEAS.length);
+  document.getElementById('statAvgRevenue').textContent = avgRev;
+  document.getElementById('statZeroCost').textContent = IDEAS.filter(i => i.costMin === 0).length;
+})();
+
+render();
+</script>
+</body>
+</html>
